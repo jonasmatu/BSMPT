@@ -17,8 +17,8 @@ analyze*.py
 
 CMakeUserPresets.json
 __pycache__/*
-
 test_package/build/
 CMakeLists.txt.user
 CMakeCache.txt
 CMakeFiles/cmake.check_cache
+/profiles/BSMPT/linux-release-x86_64-gcc-20240910
