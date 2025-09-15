@@ -84,6 +84,10 @@ if __name__=="__main__":
     A = 1.5
     lam = 2
     T0 = 10
+    A=1.6631578947368424
+    lam=0.1
+    A=2.7052631578947373
+    lam=10.0
 
     Tnucl = getNuclTempParametrisedPot(D, A, lam, T0, Tmax=300, verbose=True)
     print("Found a first order phase transition with a nucleation temperature of Tnucl = {:2.3f}".format(Tnucl))
