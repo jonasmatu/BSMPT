@@ -188,11 +188,11 @@ void Class_ConformalDM::set_gen(const std::vector<double> &par)
   lambda = 1/55.0*(12*M_PI*M_PI - std::sqrt((-1815*std::pow(gDM,4) +
 					     288*std::pow(M_PI,4) +
 					     605*std::pow(yDM,4))/2));
-  std::cout << "Setting model parameters" << std::endl;
-  std::cout << "lambda = " << lambda << std::endl;
-  std::cout << "gDM = " << gDM << std::endl;
-  std::cout << "yDM = " << yDM << std::endl;
-  std::cout << "vev = " << vev << std::endl;
+  // std::cout << "Setting model parameters" << std::endl;
+  // std::cout << "lambda = " << lambda << std::endl;
+  // std::cout << "gDM = " << gDM << std::endl;
+  // std::cout << "yDM = " << yDM << std::endl;
+  // std::cout << "vev = " << vev << std::endl;
   
   scale = vev;
   vevTreeMin.resize(nVEV);
@@ -334,12 +334,12 @@ std::vector<double> Class_ConformalDM::calc_CT() const
   dl = dl/(64*M_PI*M_PI);
   parCT.push_back(dl);
   
-  std::cout << "Calculating counter term for self-coupling:" << std::endl;
-  std::cout << "lambda = " << lambda << std::endl;
-  std::cout << "gDM = " << gDM << std::endl;
-  std::cout << "yDM = " << yDM << std::endl;
-  std::cout << "vev = " << vev << std::endl;
-  std::cout << "dl  = " << dl << std::endl;
+  // std::cout << "Calculating counter term for self-coupling:" << std::endl;
+  // std::cout << "lambda = " << lambda << std::endl;
+  // std::cout << "gDM = " << gDM << std::endl;
+  // std::cout << "yDM = " << yDM << std::endl;
+  // std::cout << "vev = " << vev << std::endl;
+  // std::cout << "dl  = " << dl << std::endl;
 
   parCT.push_back(t); // dmu2
   // parCT.push_back(3.0 * t / std::pow(SMConstants.C_vev0, 3) +
@@ -534,7 +534,7 @@ bool Class_ConformalDM::CalculateDebyeGaugeSimplified()
    */
   double Q_l = 1/2.;
   double Q_r = 1/2.;
-  DebyeGauge[0][0] = (2/3.  + (Q_l*Q_l + Q_r*Q_r)/6.) * gDM*gDM;
+  DebyeGauge[0][0] = (1/3.  + (Q_l*Q_l + Q_r*Q_r)/6.) * gDM*gDM;
   return true;
 }
 double Class_ConformalDM::VTreeSimplified(const std::vector<double> &v) const
