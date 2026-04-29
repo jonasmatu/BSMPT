@@ -23,6 +23,10 @@ enum class ModelIDs
 
   // Here you start adding your models
   TEMPLATE,
+  CONFORMALDM,
+  DSPARAMETRISED,
+  DARKPHOTON,
+  DARKFERMION,
 
   // DO NOT EDIT the part below
   stop
@@ -40,6 +44,10 @@ const std::unordered_map<std::string, ModelIDs> ModelNames{
     {"sm", ModelIDs::SM},
     {"cpinthedark", ModelIDs::CPINTHEDARK},
     {"template", ModelIDs::TEMPLATE},
+    {"conformaldm", ModelIDs::CONFORMALDM},
+    {"dsparametrised", ModelIDs::DSPARAMETRISED},
+    {"darkphoton", ModelIDs::DARKPHOTON},
+    {"darkfermion", ModelIDs::DARKFERMION},
 };
 
 } // namespace ModelID

@@ -1106,6 +1106,10 @@ void BounceSolution::CalculatePTStrength()
 
     double rho_gam = CalculateRhoGamma(GetTransitionTemp());
     alpha = 1 / rho_gam * (Vi - Vf - GetTransitionTemp() / 4. * (dTVi - dTVf));
+    std::cout << "Computed alpha!\n=====================" << std::endl;
+    std::cout << "alpha = " << std::to_string(alpha) << std::endl;
+    std::cout << "rho_gam = " << std::to_string(rho_gam) << std::endl;
+    std::cout << "theta = " << std::to_string((Vi - Vf - GetTransitionTemp() / 4. * (dTVi - dTVf))) << std::endl;
     CalculateWallVelocity(false_min, true_min);
     if (abs(alpha / old_alpha - 1) < 1e-7) return; // Found a solution
   }

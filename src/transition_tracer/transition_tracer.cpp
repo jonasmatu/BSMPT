@@ -218,6 +218,12 @@ TransitionTracer::TransitionTracer(user_input &input)
 
               bounce.CalculatePercolationTemp();
 
+	      double TTTTperc = bounce.GetPercolationTemp();
+	      std::cout << "Temperature = " << std::to_string(TTTTperc) << std::endl;
+	      std::cout << "Hubble (T=100) = " << std::to_string(bounce.HubbleRate(TTTTperc)) << std::endl;
+	      std::cout << "gstar (T=100) = " << std::to_string(bounce.GetGstar(TTTTperc)) << std::endl;
+
+
               output_store.status.status_perc.push_back(bounce.status_perc);
               if (bounce.status_perc == BSMPT::StatusTemperature::Success)
               {

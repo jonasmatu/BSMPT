@@ -76,7 +76,11 @@ if(BSMPTBuildExecutables)
   add_library(BSMPTinterface SHARED prog/Interface.cpp)
   # set_target_properties(BSMPTinterface PROPERTIES VERSION 0.1)
   target_link_libraries(BSMPTinterface Utility GW MinimumTracer TransitionTracer)
+<<<<<<< HEAD
   # target_compile_features(BSMPTinterface PUBLIC cxx_std_17)
+=======
+  # target_compile_features(BSMPTinterface PUBLIC cxx_std_14)
+>>>>>>> 05f1f2a (my changes)
 
   add_executable(CalcTemps prog/CalcTemps.cpp)
   target_link_libraries(CalcTemps Utility GW MinimumTracer TransitionTracer)

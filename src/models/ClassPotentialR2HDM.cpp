@@ -8,6 +8,7 @@
 #include <BSMPT/models/IncludeAllModels.h>
 #include <BSMPT/utility/Logger.h>
 #include <BSMPT/utility/utility.h>
+#include <string>
 
 namespace BSMPT
 {
@@ -246,6 +247,10 @@ void Class_Potential_R2HDM::set_gen(const std::vector<double> &par)
            (L4 + RL5 + L3) / 0.2e1 -
        SMConstants.C_vev0 * SMConstants.C_vev0 * C_SinBetaSquared * L2 / 0.2e1;
 
+
+  
+  std::cout << "vev0 = " << std::to_string(SMConstants.C_vev0) << "\t" << "u1 = " << std::to_string(u1) << "\t" << "u2 = " << std::to_string(u2) << std::endl;
+  
   //	double ML5 =
   // 2*RealMMix/(SMConstants.C_vev0*SMConstants.C_vev0*C_SinBeta*C_CosBeta);
   //	double TripleHiggs =
@@ -286,6 +291,9 @@ void Class_Potential_R2HDM::set_gen(const std::vector<double> &par)
   {
     CTempC1 += 12.0 / 48.0 * cb * cb;
   }
+
+  std::cout << "CTemp1 = " << std::to_string(CTempC1) << "\t"
+	    << "CTemp2 = " << std::to_string(CTempC2)  << std::endl;
 
   vevTreeMin.resize(nVEV);
   vevTreeMin[0] = 0;

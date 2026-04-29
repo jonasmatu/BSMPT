@@ -10,6 +10,36 @@ libname = pathlib.Path().absolute() / "libBSMPTinterface.so"
 c_lib = ctypes.CDLL(libname)
 c_lib.getNuclTempParametrisedPot.restype = ctypes.c_double
 c_lib.getNuclTempFullPot.restype = ctypes.c_double
+c_lib.getGstar2HDM.restype = ctypes.c_double
+c_lib.testing2HDM.restype = ctypes.c_double
+
+def getGstar2HDM(l1, l2, l3, l4, l5, m12, tanh_beta, type):
+    _l1 = ctypes.c_double(l1)
+    _l2 = ctypes.c_double(l2)
+    _l3 = ctypes.c_double(l3)
+    _l4 = ctypes.c_double(l4)
+    _l5 = ctypes.c_double(l5)
+    _m12 = ctypes.c_double(m12)
+    _tanh_beta = ctypes.c_double(tanh_beta)
+    _type = ctypes.c_double(type)
+
+    gstar = c_lib.getGstar2HDM(_l1, _l2, _l3, _l4, _l5, _m12, _tanh_beta, _type)
+    return gstar
+
+
+def test2HDM(l1=0.28894, l2=0.26237, l3=5.79055, l4=-2.17494, l5=-2.24170, m12=1.573171e3, tanh_beta=21.3949, type=2):
+    _l1 = ctypes.c_double(l1)
+    _l2 = ctypes.c_double(l2)
+    _l3 = ctypes.c_double(l3)
+    _l4 = ctypes.c_double(l4)
+    _l5 = ctypes.c_double(l5)
+    _m12 = ctypes.c_double(m12)
+    _tanh_beta = ctypes.c_double(tanh_beta)
+    _type = ctypes.c_double(type)
+
+    res = c_lib.testing2HDM(_l1, _l2, _l3, _l4, _l5, _m12, _tanh_beta, _type)
+    return res
+
 
 def getNuclTempParametrisedPot(D, A, lam, T0, Tmax=300, verbose=False):
     """Calculate the nucleation temperature of the phase transition.

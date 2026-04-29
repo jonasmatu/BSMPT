@@ -2988,6 +2988,65 @@ double Class_Potential_Origin::VEff(const std::vector<double> &v,
   return resOut;
 }
 
+
+double Class_Potential_Origin::Vdaisy(const std::vector<double> &v,
+                                      double Temp,
+                                      int diff) const
+{
+  double res = 0;
+
+  /**
+   * In case of diff != 0 the mass vectors will directly have the derivatives of
+   * the masses
+   */
+  std::vector<double> HiggsMassesVec, QuarkMassesVec, GaugeMassesVec,
+      LeptonMassesVec, HiggsMassesZeroTempVec, GaugeMassesZeroTempVec;
+  HiggsMassesVec         = HiggsMassesSquared(v, Temp, diff);
+  GaugeMassesVec         = GaugeMassesSquared(v, Temp, diff);
+  GaugeMassesZeroTempVec = GaugeMassesSquared(v, 0, diff);
+  QuarkMassesVec         = QuarkMassesSquared(v, diff);
+  LeptonMassesVec        = LeptonMassesSquared(v, diff);
+
+  if (diff == 0)
+  {
+    if (C_UseParwani)
+    {
+      std::cout << "WARNGING: Using parwani resummantion!!!"  << std::endl;
+      for (std::size_t k = 0; k < NHiggs; k++)
+        res += boson(HiggsMassesVec[k], Temp, C_CWcbHiggs, 0);
+      for (std::size_t k = 0; k < NGauge; k++)
+        res += boson(GaugeMassesVec[k], Temp, C_CWcbGB, 0);
+      for (std::size_t k = 0; k < NGauge; k++)
+        res += 2 * boson(GaugeMassesZeroTempVec[k], Temp, C_CWcbGB, 0);
+      for (std::size_t k = 0; k < NQuarks; k++)
+        res += -6 * fermion(QuarkMassesVec[k], Temp, 0);
+      for (std::size_t k = 0; k < NLepton; k++)
+        res += -2 * fermion(LeptonMassesVec[k], Temp, 0);
+    }
+    else
+    {
+      HiggsMassesZeroTempVec = HiggsMassesSquared(v, 0);
+      double VDebye = 0;
+      for (std::size_t k = 0; k < NHiggs; k++)
+      {
+        if (HiggsMassesVec[k] > 0) VDebye += std::pow(HiggsMassesVec[k], 1.5);
+        if (HiggsMassesZeroTempVec[k] > 0)
+          VDebye += -std::pow(HiggsMassesZeroTempVec[k], 1.5);
+      }
+      for (std::size_t k = 0; k < NGauge; k++)
+      {
+        if (GaugeMassesVec[k] > 0) VDebye += std::pow(GaugeMassesVec[k], 1.5);
+        if (GaugeMassesZeroTempVec[k] > 0)
+          VDebye += -std::pow(GaugeMassesZeroTempVec[k], 1.5);
+      }
+
+      VDebye *= -Temp / (12 * M_PI);
+      res = VDebye;
+    }
+  }
+  return res;
+}
+
 double Class_Potential_Origin::V1Loop(const std::vector<double> &v,
                                       double Temp,
                                       int diff) const

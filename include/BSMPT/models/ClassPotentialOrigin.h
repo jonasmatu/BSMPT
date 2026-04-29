@@ -699,6 +699,8 @@ public:
    * @return the value of the one-loop part of the effective potential
    */
   double V1Loop(const std::vector<double> &v, double Temp, int diff) const;
+  double Vdaisy(const std::vector<double> &v, double Temp, int diff) const;
+
 
   /**
    * This function calculates the EW breaking VEV from all contributing field

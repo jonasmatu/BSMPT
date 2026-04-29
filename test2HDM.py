@@ -2,6 +2,7 @@ import ctypes
 import pathlib
 
 import numpy as np
+import matplotlib.pyplot as plt
 
 # Import the library
 libname = pathlib.Path().absolute() / "libBSMPTinterface.so"
@@ -68,11 +69,22 @@ def print2HDM(type, L1, L2, L3, L4, RL5, RealMMix, TanBeta):
     _RL5 = ctypes.c_double(RL5)
     _RealMMix = ctypes.c_double(RealMMix)
     _TanBeta = ctypes.c_double(TanBeta)
-    _Tmax =  ctypes.c_double(300)
-    
+    _T =  ctypes.c_double(1000)
 
     # Call the function getNuclTemp from libBSMPTinterface.so
-    c_lib.get2HDM_potential(_type, _L1, _L2, _L3, _L4, _RL5, _RealMMix, _TanBeta)
+    c_lib.get2HDM_potential(_type, _L1, _L2, _L3, _L4, _RL5, _RealMMix, _TanBeta, _T)
+
+    xx, Vtree, VT, Vdaisy, Vct, Vtot = np.loadtxt("potential_R2HDM.txt", skiprows=1).T
+
+    plt.plot(xx, Vtree, label="Vtree")
+    plt.plot(xx, VT, label="VT")
+    plt.plot(xx, Vdaisy, label="Vdaisy")
+    plt.plot(xx, Vct, label="Vct")
+    plt.plot(xx, Vtot, label="Vtot")
+    plt.legend()
+    plt.show()
+    
+    
 
     # # Check for sensible output
     # if np.isnan(Tnucl) or Tnucl == 0.0:
@@ -86,6 +98,8 @@ def print2HDM(type, L1, L2, L3, L4, RL5, RealMMix, TanBeta):
 
 # Example input parameters for which we get a
 # first order phase transition
+
+# bp0
 type = 1
 L1 = 1.11405570988731
 L2 = 0.265462785619626
@@ -95,7 +109,17 @@ RL5 = -2.18822293168876
 RealMMix = 2845.61671339369
 TanBeta = 12.8162330036524
 
-Tnucl = test2HDM(type, L1, L2, L3, L4, RL5, RealMMix, TanBeta)
-# print2HDM(type, L1, L2, L3, L4, RL5, RealMMix, TanBeta)
+# BP1
+# type = 1
+# L1 = 6.931
+# L2 = 0.2631
+# L3 = 1.287
+# L4 = 4.772
+# RL5 = 4.728
+# RealMMix = 1.893e4
+# TanBeta = 16.578
+
+# Tnucl = test2HDM(type, L1, L2, L3, L4, RL5, RealMMix, TanBeta)
+print2HDM(type, L1, L2, L3, L4, RL5, RealMMix, TanBeta)
 # print("Found a first order phase transition with a nucleation temperature of Tnucl = {:2.3f}".format(Tnucl))
 
