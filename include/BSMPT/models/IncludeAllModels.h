@@ -41,15 +41,25 @@ namespace ModelID
 //   CPINTHEDARK,
 //   SM,
 
+<<<<<<< HEAD
 //   // Here you start adding your models
 //   TEMPLATE,
 //   CONFORMALDM,
 //   DSPARAMETRISED,
+=======
+  // Here you start adding your models
+  TEMPLATE,
+  CONFORMALDM,
+  DSPARAMETRISED,
+  DARKPHOTON,
+  DARKFERMION,
+>>>>>>> 38aeab2 (Added new models and updated interface)
 
 //   // DO NOT EDIT the part below
 //   stop
 // };
 
+<<<<<<< HEAD
 // /**
 //  * @brief Mapping between the model name which is given as the first argument to
 //  * the binary and the ModelIDs element
@@ -65,6 +75,25 @@ namespace ModelID
 //     {"conformaldm", ModelIDs::CONFORMALDM},
 //     {"dsparametrised", ModelIDs::DSPARAMETRISED},
 // };
+=======
+/**
+ * @brief Mapping between the model name which is given as the first argument to
+ * the binary and the ModelIDs element
+ */
+const std::unordered_map<std::string, ModelIDs> ModelNames{
+    {"c2hdm", ModelIDs::C2HDM},
+    {"r2hdm", ModelIDs::R2HDM},
+    {"n2hdm", ModelIDs::N2HDM},
+    {"cxsm", ModelIDs::CXSM},
+    {"sm", ModelIDs::SM},
+    {"cpinthedark", ModelIDs::CPINTHEDARK},
+    {"template", ModelIDs::TEMPLATE},
+    {"conformaldm", ModelIDs::CONFORMALDM},
+    {"dsparametrised", ModelIDs::DSPARAMETRISED},
+    {"darkphoton", ModelIDs::DARKPHOTON},
+    {"darkfermion", ModelIDs::DARKFERMION},
+};
+>>>>>>> 38aeab2 (Added new models and updated interface)
 
 // /**
 //  * @brief InvertModelNames
