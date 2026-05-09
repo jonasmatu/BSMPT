@@ -1411,6 +1411,9 @@ bool Class_Potential_R2HDM::CalculateDebyeSimplified()
                   SMConstants.C_gs * SMConstants.C_gs) +
              12 * ct * ct);
 
+  std::cout << "cb = " << std::to_string(cb) << " ct = " << std::to_string(ct) << std::endl;
+  std::cout << "CT1 = " << std::to_string(CTempC1) << " CT2 = " << std::to_string(CTempC2) << std::endl;
+  
   if (Type == 1 or Type == 3)
   {
     CTempC2 += 12.0 / 48.0 * cb * cb;

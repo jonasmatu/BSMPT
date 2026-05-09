@@ -69,9 +69,8 @@ extern "C" {double testing2HDM(double l1, double l2, double l3, double l4, doubl
 
   // Prepare input for the model
   // linestr = std::to_string(D) + "\t" + std::to_string(A) + "\t" + std::to_string(lambda) + "\t" + std::to_string(T0);
-  linestr = std::to_string(l1) + "\t" + std::to_string(l2) + "\t" + std::to_string(l3) + "\t" + std::to_string(l4)
-    + "\t" + std::to_string(l5) + "\t" + std::to_string(m12) + "\t" + std::to_string(tanh_beta) + "\t"
-    + std::to_string(yukawa_type);
+  linestr = std::to_string(yukawa_type) + "\t" + std::to_string(l1) + "\t" + std::to_string(l2) + "\t" + std::to_string(l3)
+    + "\t" + std::to_string(l4) + "\t" + std::to_string(l5) + "\t" + std::to_string(m12) + "\t" + std::to_string(tanh_beta);
   
   linestr_store = linestr;
   modelPointer->setUseIndexCol(linestr_store);

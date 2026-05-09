@@ -27,7 +27,7 @@ def getGstar2HDM(l1, l2, l3, l4, l5, m12, tanh_beta, type):
     return gstar
 
 
-def test2HDM(l1=0.28894, l2=0.26237, l3=5.79055, l4=-2.17494, l5=-2.24170, m12=1.573171e3, tanh_beta=21.3949, type=2):
+def test2HDM(l1=0.28894, l2=0.26237, l3=5.80958300958301, l4=-2.17494, l5=-2.24170, m12=1573.171, tanh_beta=21.3949, type=1):
     _l1 = ctypes.c_double(l1)
     _l2 = ctypes.c_double(l2)
     _l3 = ctypes.c_double(l3)

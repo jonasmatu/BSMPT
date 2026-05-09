@@ -1104,12 +1104,62 @@ void BounceSolution::CalculatePTStrength()
         GetTransitionTemp(),
         -1); // temperature-derivative at true vacuum const
 
+    // This is my attempt to recreate the numerical derivative in an easy ways
+    double dT = 0.1;
+    double TT = GetTransitionTemp();
+    double dDeltaV_p = std::abs(this->modelPointer->VEff(this->modelPointer->MinimizeOrderVEV(false_min.point), TT + dT/2.0)
+				- this->modelPointer->VEff(this->modelPointer->MinimizeOrderVEV(true_min.point), TT + dT/2.0));
+    // double dDeltaV_p = std::abs(pot.Vtot(high_phi, T + dT / 2) - pot.Vtot(low_phi, T + dT / 2));
+    double dDeltaV_m = std::abs(this->modelPointer->VEff(this->modelPointer->MinimizeOrderVEV(false_min.point), TT - dT/2.0)
+				- this->modelPointer->VEff(this->modelPointer->MinimizeOrderVEV(true_min.point), TT - dT/2.0));
+    // double dDeltaV_m = std::abs(pot.Vtot(high_phi, T - dT / 2) - pot.Vtot(low_phi, T - dT / 2));
+    double dDeltaVdT = (dDeltaV_p - dDeltaV_m) / dT;
+
+    // Numerical temperature derivative
+    double dVdTf_num = (this->modelPointer->VEff(this->modelPointer->MinimizeOrderVEV(true_min.point), TT + dT/2.0)
+			- this->modelPointer->VEff(this->modelPointer->MinimizeOrderVEV(true_min.point), TT - dT/2.0))/dT;
+    double dVdTi_num = (this->modelPointer->VEff(this->modelPointer->MinimizeOrderVEV(false_min.point), TT + dT/2.0)
+			- this->modelPointer->VEff(this->modelPointer->MinimizeOrderVEV(false_min.point), TT - dT/2.0))/dT;
+
+    //
+
     double rho_gam = CalculateRhoGamma(GetTransitionTemp());
+    double alpha_num = 1 / rho_gam * (Vi - Vf - GetTransitionTemp() / 4. * (dVdTi_num - dVdTf_num));
     alpha = 1 / rho_gam * (Vi - Vf - GetTransitionTemp() / 4. * (dTVi - dTVf));
     std::cout << "Computed alpha!\n=====================" << std::endl;
-    std::cout << "alpha = " << std::to_string(alpha) << std::endl;
+    std::cout << "alpha BSMPT = " << std::to_string(alpha) << std::endl;
+    std::cout << "alpha NUM = " << std::to_string(alpha_num) << std::endl;
     std::cout << "rho_gam = " << std::to_string(rho_gam) << std::endl;
     std::cout << "theta = " << std::to_string((Vi - Vf - GetTransitionTemp() / 4. * (dTVi - dTVf))) << std::endl;
+    std::cout << "gstar = " << std::to_string(GetGstar(GetTransitionTemp())) << std::endl;
+    std::cout << "Vi - Vf = " << std::to_string(Vi - Vf) << std::endl;
+    std::cout << "Vi = " << std::to_string(Vi) << std::endl;
+    std::cout << "Vf = " << std::to_string(Vf) << std::endl;
+    std::cout << "dTVi = " << std::to_string(dTVi) << std::endl;
+    std::cout << "dTVf = " << std::to_string(dTVf) << std::endl;
+    std::cout << "numeric delta dV =" << std::to_string(dDeltaVdT) << std::endl;
+    std::cout << "dVi_num/dVi_bsmpt =" << std::to_string(dVdTi_num/dTVi) << std::endl;
+    std::cout << "dVf_num/dVf_bsmpt =" << std::to_string(dVdTf_num/dTVf) << std::endl;
+    
+
+    // const double eps                         = 0.01;
+    // std::function<double(Minimum minimum)> V = [&](Minimum minimum)
+    // {
+    //   // Potential wrapper
+    //   std::vector<double> res = modelPointer->MinimizeOrderVEV(minimum.point);
+    //   return modelPointer->VEff(res, minimum.temp);
+    // };
+    // double V_before = V(phase_pair.true_phase.Get(Tstar + eps));
+    // double V_after  = V(phase_pair.true_phase.Get(Tstar - eps));
+    // double dVdT_true     = (V_before - V_after) / (2. * eps);
+
+    // V_before = V(phase_pair.false_phase.Get(Tstar + eps));
+    // V_after  = V(phase_pair.false_phase.Get(Tstar - eps));
+    // double dVdT_false     = (V_before - V_after) / (2. * eps);
+    // std::cout << "numeric dVt, BSMPT =" << std::to_string(dVdT_true) << std::endl;
+    // std::cout << "numeric dVf, BSMPT =" << std::to_string(dVdT_false) << std::endl;
+
+
     CalculateWallVelocity(false_min, true_min);
     if (abs(alpha / old_alpha - 1) < 1e-7) return; // Found a solution
   }
